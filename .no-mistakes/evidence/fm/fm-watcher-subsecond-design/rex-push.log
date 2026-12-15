@@ -1,0 +1,10 @@
+rex 1.0.1
+commit: fd6318a2a8b1aeb29f554dc25d55aaaa8febbdb0
+built: 2026-12-03T16:21:45Z
+api: revision 31 (supports 0 to 31)
+rex real edge=idle flag=1 changed-status=0 result=1 elapsed=2444ms output=<>
+rex real edge=idle flag=0 changed-status=1 result=1 elapsed=2445ms output=<>
+rex real edge=idle flag=1 changed-status=1 result=1 elapsed=112ms output=<>
+rex real edge=done flag=1 changed-status=1 result=1 elapsed=106ms output=<>
+watcher_waited rc=1 rung=1 active-child=<>
+Pre-wait SIGUSR1 with unchanged token interrupted the real Rex 15s event wait in 18ms

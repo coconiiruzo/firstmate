@@ -1,0 +1,2 @@
+doorbell_sleep rung=1 child=<>
+Pre-wait SIGUSR1 with unchanged token interrupted 15s sleep in 6ms

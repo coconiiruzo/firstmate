@@ -1,0 +1,20 @@
+Idle CPU, 4 seconds between observations: watcher 00:00:00 -> 00:00:00, sleep child 00:00:00 -> 00:00:00
+fm-inbox.sh note -> queued 1797321630-xgVfLc
+  synthetic urgent inbox note
+  firstmate will pick this up at its next check.
+Presence-flag inbox, symlinked state: output=99ms exit=168ms rc=0 | check: rearm-resurface | 1797321630	1	check	inbox:1797321630-xgVfLc	check: captain inbox note 1797321630-xgVfLc - synthetic urgent inbox note
+Environment-only done: with 15s poll and 30s grace: output=158ms exit=230ms rc=0 | signal: completed.status | 1797321631	1	signal	completed.status	signal: completed.status
+Busy task wrote done:: watcher stayed alive and wake queue stayed empty
+Idle hook paired with done:: output=168ms exit=204ms rc=0 | signal: crew.status crew.turn-ended | 1797321632	1	signal	crew.status	signal: crew.status crew.turn-ended
+1797321632	2	signal	crew.turn-ended	signal: crew.status crew.turn-ended
+Successor after acknowledging paired completion: watcher stayed alive and wake queue stayed empty
+Inner marker while Pi still busy: watcher stayed alive and wake queue stayed empty
+Unrelated completion during default 30s grace: output=160ms exit=228ms rc=0 | signal: other.status | 1797321635	1	signal	other.status	signal: other.status
+Bare Pi marker after delayed idle: output=110ms exit=177ms rc=0 | signal: crew.turn-ended | 1797321636	2	signal	crew.turn-ended	signal: crew.turn-ended
+Codex done: waiting for notify in signal grace: watcher stayed alive and wake queue stayed empty
+Inbox during Codex settle: output=126ms exit=194ms rc=0 | check: rearm-resurface | 1797321637	1	check	inbox:1797321637-iEMeia	check: captain inbox note 1797321637-iEMeia - synthetic urgent note during crew settling
+Default absent flag: inbox persisted with no doorbell or immediate watcher output
+Legacy poll delivered inbox: output=3067ms exit=3104ms rc=0 | check: rearm-resurface | 1797321637	1	check	inbox:1797321637-sPOxAo	check: captain inbox note 1797321637-sPOxAo - synthetic default-off inbox note
+Explicit override=0 with flag: inbox persisted with no doorbell or immediate watcher output
+Legacy poll delivered inbox: output=3061ms exit=3129ms rc=0 | check: rearm-resurface | 1797321641	1	check	inbox:1797321640-iNlqE9	check: captain inbox note 1797321640-iNlqE9 - synthetic default-off inbox note
+Contract failures: []

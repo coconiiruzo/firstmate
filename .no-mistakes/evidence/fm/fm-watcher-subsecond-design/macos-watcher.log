@@ -1,0 +1,24 @@
+Idle CPU, 4 seconds between observations: watcher 0:00.16 -> 0:00.16, sleep child 0:00.00 -> 0:00.00
+fm-inbox.sh note -> queued 1797321662-Rg2Bef
+  synthetic urgent inbox note
+  firstmate will pick this up at its next check.
+Presence-flag inbox, symlinked state: output=432ms exit=709ms rc=0 | check: rearm-resurface | 1797321662	1	check	inbox:1797321662-Rg2Bef	check: captain inbox note 1797321662-Rg2Bef - synthetic urgent inbox note
+Environment-only done: with 15s poll and 30s grace: output=552ms exit=829ms rc=0 | signal: completed.status | 1797321664	1	signal	completed.status	signal: completed.status
+Busy task wrote done:: watcher stayed alive and wake queue stayed empty
+Idle hook paired with done:: output=626ms exit=933ms rc=0 | signal: crew.status crew.turn-ended | 1797321666	1	signal	crew.status	signal: crew.status crew.turn-ended
+1797321667	2	signal	crew.turn-ended	signal: crew.status crew.turn-ended
+Successor after acknowledging paired completion: watcher stayed alive and wake queue stayed empty
+Crew probe before routine progress: state: working · source: pane · harness busy (pi-ext)
+Routine working: update from busy crew: watcher stayed alive and wake queue stayed empty
+Inner marker while Pi still busy: watcher stayed alive and wake queue stayed empty
+Unrelated completion during default 30s grace: output=528ms exit=832ms rc=0 | signal: other.status | 1797321675	1	signal	other.status	signal: other.status
+Bare Pi marker after delayed idle: output=477ms exit=706ms rc=0 | signal: crew.turn-ended | 1797321679	2	signal	crew.turn-ended	signal: crew.turn-ended
+Codex done: waiting for notify in signal grace: watcher stayed alive and wake queue stayed empty
+Inbox during Codex settle: output=543ms exit=813ms rc=0 | check: rearm-resurface | 1797321681	1	check	inbox:1797321681-LVj8Lp	check: captain inbox note 1797321681-LVj8Lp - synthetic urgent note during crew settling
+Default absent flag: inbox persisted with no doorbell or immediate watcher output
+Legacy poll delivered inbox: output=3272ms exit=3566ms rc=0 | check: rearm-resurface | 1797321683	1	check	inbox:1797321683-osfrt9	check: captain inbox note 1797321683-osfrt9 - synthetic default-off inbox note
+Explicit override=0 with flag: inbox persisted with no doorbell or immediate watcher output
+Legacy poll delivered inbox: output=3223ms exit=3471ms rc=0 | check: rearm-resurface | 1797321688	1	check	inbox:1797321688-hMVL5k	check: captain inbox note 1797321688-hMVL5k - synthetic default-off inbox note
+Default-off completion waited for poll and full 2s signal grace: output=4760ms exit=5081ms rc=0 | signal: old.status | 1797321699	1	signal	old.status	signal: old.status
+1797321700	2	signal	old.status	signal: old.status
+Contract failures: []

@@ -1,0 +1,4 @@
+state: failed · source: status-log · synthetic inactive outcome
+Doorbell pressure at FM_POLL=2: rings=10, inactive-reconcile invocations=1->2
+Aged, already-seen failure surfaces during ongoing doorbells: output=2039ms exit=2193ms rc=0 | check: inactive-outcome | 1797321652	1	check	inactive-outcome:8997c49fe02cbb5f560877cdc3dffe30	inactive terminal outcome awaiting captain presentation: child=old state=failed
+Contract failures: []

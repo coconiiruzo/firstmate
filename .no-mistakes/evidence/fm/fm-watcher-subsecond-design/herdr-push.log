@@ -1,0 +1,11 @@
+herdr 0.7.4
+viewer attached to fm-lab-pushwake-107-22454 (pid 225)
+Herdr native status query after idle: idle
+herdr real edge=idle flag=1 changed-status=0 result=1 elapsed=2409ms output=<>
+Herdr native status query after idle: idle
+herdr real edge=idle flag=0 changed-status=1 result=1 elapsed=2415ms output=<>
+Herdr native status query after idle: idle
+herdr real edge=idle flag=1 changed-status=1 result=1 elapsed=187ms output=<>
+Herdr native status query after done: done
+herdr real edge=done flag=1 changed-status=1 result=1 elapsed=155ms output=<>
+Guarded teardown removed fm-lab-pushwake-107-22454 and verified the disposable tripwire
