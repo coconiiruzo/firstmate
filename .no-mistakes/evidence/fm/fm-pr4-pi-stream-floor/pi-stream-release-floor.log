@@ -1,0 +1,41 @@
+Firstmate Pi worker stream verification at a3fdd07f9927d2bb69fd522c94fa4a459f98865f
+Real Firstmate spawn and generated extension, real Pi SDK, synthetic model transport
+
+Installed Pi 1.10.0
+ok - real Pi 1.10.0 stream, tool, completion, and background request phases
+ok - real Pi 1.10.0 default-off worker
+Firstmate model-stream observation write failed; inspect worker instrumentation.
+ok - real Pi 1.10.0 instrumentation deadline terminated writer and output-holding descendant
+ok - real Pi 1.10.0 stream, tool, completion, and background request phases
+ok - real Pi 1.10.0 worker stream lifecycle, background exclusion, and default-off behavior
+FM_TEST_END 2026-12-20T05:59:23Z tests/fm-pi-worker-stream-live-e2e.test.sh exit=0 duration_ms=42641 gate_skip=false
+
+Disposable Pi 1.2.0
+ok - real Pi 1.2.0 stream, tool, completion, and background request phases
+ok - real Pi 1.2.0 default-off worker
+Firstmate model-stream observation write failed; inspect worker instrumentation.
+ok - real Pi 1.2.0 instrumentation deadline terminated writer and output-holding descendant
+ok - real Pi 1.2.0 stream, tool, completion, and background request phases
+ok - real Pi 1.2.0 worker stream lifecycle, background exclusion, and default-off behavior
+FM_TEST_END 2026-12-20T05:59:48Z tests/fm-pi-worker-stream-live-e2e.test.sh exit=0 duration_ms=37707 gate_skip=false
+
+Disposable Pi 1.1.0
+Launch case below-floor, real SDK 1.1.0, version probe 1.1.0
+warning: pi model-stream observation unavailable for version 1.1.0; minimum verified version: 1.2.0; existing busy bound remains active
+ok - real Pi 1.1.0 default-off worker
+ok - Pi version rejection matrix for SDK 1.1.0 retained ordinary busy/idle behavior
+
+Synthetic version probes with installed Pi 1.10.0 SDK
+Launch case prerelease, real SDK 1.10.0, version probe 2.0.0-beta.3
+warning: pi model-stream observation unavailable for version 2.0.0-beta.3; minimum verified version: 1.2.0; existing busy bound remains active
+ok - real Pi 1.10.0 default-off worker
+Launch case build, real SDK 1.10.0, version probe 2.0.0+build
+warning: pi model-stream observation unavailable for version 2.0.0+build; minimum verified version: 1.2.0; existing busy bound remains active
+ok - real Pi 1.10.0 default-off worker
+Launch case prefixed, real SDK 1.10.0, version probe pi 2.0.0
+warning: pi model-stream observation unavailable for version pi 2.0.0; minimum verified version: 1.2.0; existing busy bound remains active
+ok - real Pi 1.10.0 default-off worker
+Launch case malformed, real SDK 1.10.0, version probe 2.0.0.1
+warning: pi model-stream observation unavailable for version 2.0.0.1; minimum verified version: 1.2.0; existing busy bound remains active
+ok - real Pi 1.10.0 default-off worker
+ok - Pi version rejection matrix for SDK 1.10.0 retained ordinary busy/idle behavior
