@@ -1,0 +1,95 @@
+Firstmate spawn CLI project resolution
+Tested HEAD: 8185a6e70a792cc9772b9b8bc684039526083098
+Synthetic Git repositories have no commits. The selected repository's absolute path in the CLI refusal identifies the selection.
+All commands ran from <fixture>/caller with FM_HOME=<fixture>/fm-home. The launcher path was absolute. The two override cases used the standalone isolated caller repository.
+
+[Bare name falls back to the configured projects directory]
+$ CDPATH=<fixture>/cdpath <worktree>/bin/fm-spawn.sh lab-fallback fallback --backend tmux --harness codex --mode no-mistakes --yolo off
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/fm-home
+error: spawn refused: project <fixture>/fm-home/projects/fallback has no commit yet (unborn HEAD), so there is nothing to branch a worktree from; make one commit in the project, for example 'git -C <fixture>/fm-home/projects/fallback commit --allow-empty -m "chore: initial commit"', then spawn again
+Exit: 1. New task metadata: 0.
+Expected: project <fixture>/fm-home/projects/fallback has no commit yet (unborn HEAD)
+Result: PASS
+
+[Caller directory wins a bare-name collision]
+$ CDPATH=<fixture>/cdpath <worktree>/bin/fm-spawn.sh lab-collision collision --backend tmux --harness codex --mode no-mistakes --yolo off
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/fm-home
+error: spawn refused: project <fixture>/caller/collision has no commit yet (unborn HEAD), so there is nothing to branch a worktree from; make one commit in the project, for example 'git -C <fixture>/caller/collision commit --allow-empty -m "chore: initial commit"', then spawn again
+Exit: 1. New task metadata: 0.
+Expected: project <fixture>/caller/collision has no commit yet (unborn HEAD)
+Result: PASS
+
+[The projects/ alias wins over the same path in the caller directory]
+$ CDPATH=<fixture>/cdpath <worktree>/bin/fm-spawn.sh lab-alias projects/collision --backend tmux --harness codex --mode no-mistakes --yolo off
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/fm-home
+error: spawn refused: project <fixture>/fm-home/projects/collision has no commit yet (unborn HEAD), so there is nothing to branch a worktree from; make one commit in the project, for example 'git -C <fixture>/fm-home/projects/collision commit --allow-empty -m "chore: initial commit"', then spawn again
+Exit: 1. New task metadata: 0.
+Expected: project <fixture>/fm-home/projects/collision has no commit yet (unborn HEAD)
+Result: PASS
+
+[An explicit relative path keeps the caller directory]
+$ CDPATH=<fixture>/cdpath <worktree>/bin/fm-spawn.sh lab-relative nested/present --backend tmux --harness codex --mode no-mistakes --yolo off
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/fm-home
+error: spawn refused: project <fixture>/caller/nested/present has no commit yet (unborn HEAD), so there is nothing to branch a worktree from; make one commit in the project, for example 'git -C <fixture>/caller/nested/present commit --allow-empty -m "chore: initial commit"', then spawn again
+Exit: 1. New task metadata: 0.
+Expected: project <fixture>/caller/nested/present has no commit yet (unborn HEAD)
+Result: PASS
+
+[A missing explicit relative path does not fall back]
+$ CDPATH=<fixture>/cdpath <worktree>/bin/fm-spawn.sh lab-nested-missing nested/project-only --backend tmux --harness codex --mode no-mistakes --yolo off
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/fm-home
+<worktree>/bin/fm-spawn.sh: line 4439: cd: nested/project-only: No such file or directory
+Exit: 1. New task metadata: 0.
+Expected: cd: nested/project-only: No such file or directory
+Result: PASS
+
+[An absolute path selects exactly that repository]
+$ CDPATH=<fixture>/cdpath <worktree>/bin/fm-spawn.sh lab-absolute <fixture>/caller/projects/collision --backend tmux --harness codex --mode no-mistakes --yolo off
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/fm-home
+error: spawn refused: project <fixture>/caller/projects/collision has no commit yet (unborn HEAD), so there is nothing to branch a worktree from; make one commit in the project, for example 'git -C <fixture>/caller/projects/collision commit --allow-empty -m "chore: initial commit"', then spawn again
+Exit: 1. New task metadata: 0.
+Expected: project <fixture>/caller/projects/collision has no commit yet (unborn HEAD)
+Result: PASS
+
+[Relative projects override stays anchored to caller despite CDPATH]
+$ CDPATH=<fixture>/cdpath FM_PROJECTS_OVERRIDE=projects <worktree>/bin/fm-spawn.sh lab-cdpath relative --backend tmux --harness codex --mode no-mistakes --yolo off
+error: spawn refused: project <fixture>/caller/projects/relative has no commit yet (unborn HEAD), so there is nothing to branch a worktree from; make one commit in the project, for example 'git -C <fixture>/caller/projects/relative commit --allow-empty -m "chore: initial commit"', then spawn again
+Exit: 1. New task metadata: 0.
+Expected: project <fixture>/caller/projects/relative has no commit yet (unborn HEAD)
+Result: PASS
+
+[The projects/ alias stays anchored to a relative override despite CDPATH]
+$ CDPATH=<fixture>/cdpath FM_PROJECTS_OVERRIDE=projects <worktree>/bin/fm-spawn.sh lab-relative-alias projects/relative --backend tmux --harness codex --mode no-mistakes --yolo off
+error: spawn refused: project <fixture>/caller/projects/relative has no commit yet (unborn HEAD), so there is nothing to branch a worktree from; make one commit in the project, for example 'git -C <fixture>/caller/projects/relative commit --allow-empty -m "chore: initial commit"', then spawn again
+Exit: 1. New task metadata: 0.
+Expected: project <fixture>/caller/projects/relative has no commit yet (unborn HEAD)
+Result: PASS
+
+[Missing bare name is refused even when present in CDPATH]
+$ CDPATH=<fixture>/cdpath <worktree>/bin/fm-spawn.sh lab-missing ghost --backend tmux --harness codex --mode no-mistakes --yolo off
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/fm-home
+<worktree>/bin/fm-spawn.sh: line 4439: cd: ghost: No such file or directory
+Exit: 1. New task metadata: 0.
+Expected: cd: ghost: No such file or directory
+Result: PASS
+
+[Empty single project argument is refused]
+$ CDPATH=<fixture>/cdpath <worktree>/bin/fm-spawn.sh lab-empty '' --backend tmux --harness codex --mode no-mistakes --yolo off
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/fm-home
+error: project argument is empty
+Exit: 1. New task metadata: 0.
+Expected: error: project argument is empty
+Result: PASS
+
+[An empty batch project is refused and the next bare name still resolves]
+$ CDPATH=<fixture>/cdpath <worktree>/bin/fm-spawn.sh lab-batch-empty= lab-batch-fallback=fallback --backend tmux --harness codex --mode no-mistakes --yolo off
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/fm-home
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/fm-home
+error: project argument is empty
+batch: FAILED to spawn lab-batch-empty ()
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <fixture>/fm-home
+error: spawn refused: project <fixture>/fm-home/projects/fallback has no commit yet (unborn HEAD), so there is nothing to branch a worktree from; make one commit in the project, for example 'git -C <fixture>/fm-home/projects/fallback commit --allow-empty -m "chore: initial commit"', then spawn again
+batch: FAILED to spawn lab-batch-fallback (fallback)
+Exit: 1. New task metadata: 0.
+Expected: error: project argument is empty | batch: FAILED to spawn lab-batch-empty | project <fixture>/fm-home/projects/fallback has no commit yet (unborn HEAD) | batch: FAILED to spawn lab-batch-fallback
+Result: PASS
