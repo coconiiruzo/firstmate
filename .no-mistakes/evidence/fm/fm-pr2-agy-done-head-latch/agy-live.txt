@@ -1,0 +1,113 @@
+Firstmate 07fde1ba, tmux 3.7c, git version 2.50.1 (Apple Git-155)
+Real private tmux and Git. AGY footer strings and task records are synthetic inputs. Neither a model session nor a forge is used.
+
+## 1. Current clean AGY report pins and fast-forwards the exact local head
+Recorded branch topics/clean at f0ec86788cb962467b6a30646e2a34456758c483
+tmux capture: ? for shortcuts
+$ [base ed7ea46a] bin/fm-crew-state.sh clean
+state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+Persisted local_done_head = (absent)
+$ bin/fm-crew-state.sh clean
+state: done · source: status-log · ready in branch topics/clean · harness state unavailable (unknown agy-regex)
+Persisted local_done_head = f0ec86788cb962467b6a30646e2a34456758c483
+Captured snapshot copy local_done_head = f0ec86788cb962467b6a30646e2a34456758c483
+$ bin/fm-crew-state.sh clean
+state: done · source: status-log · ready in branch topics/clean · harness state unavailable (unknown agy-regex)
+Persisted local_done_head = f0ec86788cb962467b6a30646e2a34456758c483
+$ bin/fm-merge-local.sh clean
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+merged topics/clean into local main (73bb61c866db23de5ee98bcf527e0f926caaa8ad -> f0ec867) in {run-worktree}/.v/lab/clean/project
+exit=0
+Project checkout HEAD = f0ec86788cb962467b6a30646e2a34456758c483
+Project checkout file: approved change
+
+## 2. Another branch holding the worker commit cannot authorize readiness or landing
+Worker HEAD 6171c1e256bf6f187034e0c986027cb89f3c4bf3; recorded branch tip f23bcc78f914c4f9b33f523b109c9752d3d57a22
+$ bin/fm-crew-state.sh wrong
+state: unknown · source: pane · harness state unavailable (unknown agy-regex) · done claim refused: named head 6171c1e256bf6f187034e0c986027cb89f3c4bf3 does not match project ship branch fm/wrong
+Persisted local_done_head = (absent)
+$ bin/fm-merge-local.sh wrong
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+error: missing or malformed local done head for task wrong; report readiness before approval
+exit=1
+Project checkout HEAD = f23bcc78f914c4f9b33f523b109c9752d3d57a22
+
+## 3. A revised commit cannot replace a previously accepted head
+$ bin/fm-crew-state.sh revised
+state: done · source: status-log · ready in branch fm/revised · harness state unavailable (unknown agy-regex)
+Persisted local_done_head = 120c1180073fdb3c33ef69ca816e7e063e5be4fd
+New ship-branch tip 0fed140ae4fa718e5e75b2801a82973d18de47aa
+$ bin/fm-crew-state.sh revised
+state: unknown · source: pane · harness state unavailable (unknown agy-regex) · done claim refused: local-only done head could not be recorded or differs from the recorded head; revised work requires a new task/approval record
+Persisted local_done_head = 120c1180073fdb3c33ef69ca816e7e063e5be4fd
+$ bin/fm-merge-local.sh revised
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+error: branch fm/revised differs from the recorded local done head; refusing
+exit=1
+Project checkout HEAD = d277093de0046350e5d5ab4c216d0341fa5c978d
+
+## 4. New live work supersedes a captured done declaration
+Snapshot: done: ready in branch fm/stale
+Live log:
+done: ready in branch fm/stale
+working: resumed development
+$ bin/fm-crew-state.sh stale
+state: unknown · source: pane · harness state unavailable (unknown agy-regex) · work resumed after done
+Persisted local_done_head = (absent)
+
+## 5. Hidden work or unreadable Git state blocks readiness until fixed
+Untracked root file with status.showUntrackedFiles=no
+$ bin/fm-crew-state.sh dirty
+state: unknown · source: pane · harness state unavailable (unknown agy-regex) · work resumed after done
+Persisted local_done_head = (absent)
+Untracked direct submodule file with submodule.outer.ignore=all
+$ bin/fm-crew-state.sh dirty
+state: unknown · source: pane · harness state unavailable (unknown agy-regex) · work resumed after done
+Persisted local_done_head = (absent)
+Untracked nested submodule file with ignore=all at both levels
+$ bin/fm-crew-state.sh dirty
+state: unknown · source: pane · harness state unavailable (unknown agy-regex) · work resumed after done
+Persisted local_done_head = (absent)
+Unreadable Git index in worker
+$ bin/fm-crew-state.sh dirty
+state: unknown · source: pane · harness state unavailable (unknown agy-regex) · work resumed after done
+Persisted local_done_head = (absent)
+Unreadable Git index in worker/outer/inner
+$ bin/fm-crew-state.sh dirty
+state: unknown · source: pane · harness state unavailable (unknown agy-regex) · work resumed after done
+Persisted local_done_head = (absent)
+Clean root, direct and nested submodules with readable indexes
+$ bin/fm-crew-state.sh dirty
+state: done · source: status-log · ready in branch fm/dirty · harness state unavailable (unknown agy-regex)
+Persisted local_done_head = 9471a47b660942f6e3bb2dda24eeb38f7ad7ec5a
+
+## 6. An AGY busy footer takes precedence over a valid done declaration
+tmux capture: Generating...  esc to cancel
+$ bin/fm-crew-state.sh busy
+state: working · source: pane · harness busy (agy-regex)
+Persisted local_done_head = (absent)
+
+## 7. No opt-in flag or no readable pane means no fallback
+$ bin/fm-crew-state.sh disabled
+state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+Persisted local_done_head = (absent)
+$ bin/fm-crew-state.sh disabled
+state: unknown · source: none · backend target gone: agylab:fm-disabled
+Persisted local_done_head = (absent)
+
+## 8. Publishing modes stay unknown without verified pane state
+Task mode = direct-PR
+$ bin/fm-crew-state.sh direct-PR
+state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+Persisted local_done_head = (absent)
+Task mode = no-mistakes
+$ bin/fm-crew-state.sh no-mistakes
+state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+Persisted local_done_head = (absent)
+Disposable repos and private tmux socket removed. Driver exit 0.
