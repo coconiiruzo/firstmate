@@ -1,0 +1,17 @@
+$ agy --no-server
+Fresh AGY home and workspace, no account material, private tmux pane (132×35).
+No input sent to the authentication UI.
+
+▄▀▀▄
+    ▀▀▀▀▀▀
+   ▀▀▀▀▀▀▀▀
+  ▄▀▀    ▀▀▄
+ ▄▀▀      ▀▀▄
+
+ Welcome to the Antigravity CLI. You are currently not signed in.
+
+ Select login method:
+ > 1. Continue with Google
+   2. Use enterprise SSO
+
+   ↑/↓ Navigate · enter Select

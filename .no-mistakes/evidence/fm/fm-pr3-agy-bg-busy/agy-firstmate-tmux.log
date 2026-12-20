@@ -1,0 +1,190 @@
+Firstmate target: 91825b49b618a662057a02a09c9a2d72cb0010a2
+Real Firstmate commands and tmux backend. Private 140×35 pane renders synthetic AGY inputs. Only the pane contents are synthetic.
+
+[Active task above a populated composer]
+$ tmux capture-pane -p -S -40 -t firstmate:fm-agy-bg
+● [01:05:10] Build · running
+────────────────────────────────────────────────────────────────────────
+> Check this when ready
+────────────────────────────────────────────────────────────────────────
+? for shortcuts · 1 task(s) · /tasks
+$ bin/fm-crew-state.sh agy-bg
+state: working · source: pane · harness busy (agy-regex)
+Expected: state: working · source: pane · harness busy (agy-regex)
+
+[Active task above empty composer with only closing divider]
+$ tmux capture-pane -p -S -40 -t firstmate:fm-agy-bg
+● [01:05:10] Build · running
+>
+────────────────────────────────────────────────────────────────────────
+? for shortcuts · 1 task(s) · /tasks
+$ bin/fm-crew-state.sh agy-bg
+state: working · source: pane · harness busy (agy-regex)
+Expected: state: working · source: pane · harness busy (agy-regex)
+
+[Earlier transcript quote above active task]
+$ tmux capture-pane -p -S -40 -t firstmate:fm-agy-bg
+> Quoted command
+● [01:05:10] Build · running
+────────────────────────────────────────────────────────────────────────
+>
+────────────────────────────────────────────────────────────────────────
+? for shortcuts · 1 task(s) · /tasks
+$ bin/fm-crew-state.sh agy-bg
+state: working · source: pane · harness busy (agy-regex)
+Expected: state: working · source: pane · harness busy (agy-regex)
+
+[Pinned zero overrides earlier positive count]
+$ tmux capture-pane -p -S -40 -t firstmate:fm-agy-bg
+● [01:05:10] Build · running
+? for shortcuts · 1 task(s) · /tasks
+? for shortcuts · 0 task(s) · /tasks
+$ bin/fm-crew-state.sh agy-bg
+state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+Expected: state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+
+[Running row with no task footer]
+$ tmux capture-pane -p -S -40 -t firstmate:fm-agy-bg
+● [01:05:10] Build · running
+? for shortcuts
+$ bin/fm-crew-state.sh agy-bg
+state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+Expected: state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+
+[Task count with no running row]
+$ tmux capture-pane -p -S -40 -t firstmate:fm-agy-bg
+? for shortcuts · 1 task(s) · /tasks
+$ bin/fm-crew-state.sh agy-bg
+state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+Expected: state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+
+[Completed task with running in its title]
+$ tmux capture-pane -p -S -40 -t firstmate:fm-agy-bg
+● [01:05:10] Check whether the server is running · completed
+? for shortcuts · 1 task(s) · /tasks
+$ bin/fm-crew-state.sh agy-bg
+state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+Expected: state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+
+[Running row mentioned in prose]
+$ tmux capture-pane -p -S -40 -t firstmate:fm-agy-bg
+Earlier output was ● [01:05:10] Build · running
+? for shortcuts · 1 task(s) · /tasks
+$ bin/fm-crew-state.sh agy-bg
+state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+Expected: state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+
+[Running row outside footer window]
+$ tmux capture-pane -p -S -40 -t firstmate:fm-agy-bg
+● [01:05:10] Build · running
+Output 1
+Output 2
+Output 3
+Output 4
+Output 5
+Output 6
+Output 7
+Output 8
+Output 9
+Output 10
+Output 11
+? for shortcuts · 1 task(s) · /tasks
+$ bin/fm-crew-state.sh agy-bg
+state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+Expected: state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+
+[Pasted row and controls inside draft]
+$ tmux capture-pane -p -S -40 -t firstmate:fm-agy-bg
+● [01:05:10] Check whether the server is running · completed
+────────────────────────────────────────────────────────────────────────
+> Explain this capture
+ ● [01:05:10] Build · running
+ ────────────────────────────────────────────────────────────────────────
+ > Type your message
+────────────────────────────────────────────────────────────────────────
+? for shortcuts · 1 task(s) · /tasks
+$ bin/fm-crew-state.sh agy-bg
+state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+Expected: state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+
+[Multiline draft whose prompt falls above the last 12 lines]
+$ tmux capture-pane -p -S -40 -t firstmate:fm-agy-bg
+────────────────────────────────────────────────────────────────────────
+> Explain this capture
+ ● [01:05:10] Build · running
+ draft 1
+ draft 2
+ draft 3
+ draft 4
+ draft 5
+ draft 6
+ draft 7
+ draft 8
+ draft 9
+────────────────────────────────────────────────────────────────────────
+? for shortcuts · 1 task(s) · /tasks
+$ bin/fm-crew-state.sh agy-bg
+state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+Expected: state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+
+[Clipped draft with only closing divider]
+$ tmux capture-pane -p -S -40 -t firstmate:fm-agy-bg
+ ● [01:05:10] Build · running
+ draft continuation
+ >
+────────────────────────────────────────────────────────────────────────
+? for shortcuts · 1 task(s) · /tasks
+$ bin/fm-crew-state.sh agy-bg
+state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+Expected: state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+
+[Foreground marker remains valid]
+$ tmux capture-pane -p -S -40 -t firstmate:fm-agy-bg
+Working on the prompt
+esc to cancel                                       Gemini
+$ bin/fm-crew-state.sh agy-bg
+state: working · source: pane · harness busy (agy-regex)
+Expected: state: working · source: pane · harness busy (agy-regex)
+
+[Foreground completion returns to ordinary composer]
+$ tmux capture-pane -p -S -40 -t firstmate:fm-agy-bg
+Finished
+>
+────────────────────────────────────────────────────────────────────────
+? for shortcuts
+$ bin/fm-crew-state.sh agy-bg
+state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+Expected: state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+
+[Watcher start with a running background task]
+$ tmux capture-pane -p -S -40 -t firstmate:fm-agy-bg
+● [01:05:10] Build · running
+────────────────────────────────────────────────────────────────────────
+>
+────────────────────────────────────────────────────────────────────────
+? for shortcuts · 1 task(s) · /tasks
+$ bin/fm-crew-state.sh agy-bg
+state: working · source: pane · harness busy (agy-regex)
+Expected: state: working · source: pane · harness busy (agy-regex)
+
+$ FM_POLL=1 FM_SIGNAL_GRACE=0 FM_HEARTBEAT=999999 FM_CHECK_INTERVAL=999999 bin/fm-watch.sh
+Unchanged-pane poll count while running: 3
+Durable wake queue while running: (empty)
+
+[Watcher pane after task completes]
+$ tmux capture-pane -p -S -40 -t firstmate:fm-agy-bg
+● [01:05:10] Check whether the server is running · completed
+────────────────────────────────────────────────────────────────────────
+> Unsaved paste
+ ● [01:05:10] Build · running
+────────────────────────────────────────────────────────────────────────
+? for shortcuts · 1 task(s) · /tasks
+$ bin/fm-crew-state.sh agy-bg
+state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+Expected: state: unknown · source: pane · harness state unavailable (unknown agy-regex)
+Watcher exit: 0
+Watcher stdout: stale: firstmate:fm-agy-bg
+Watcher stderr: 
+Durable wake queue after completion:
+1797748219	1	stale	firstmate:fm-agy-bg	stale: firstmate:fm-agy-bg
+
